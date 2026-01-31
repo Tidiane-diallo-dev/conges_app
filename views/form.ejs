@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Demande de congé</title>
+</head>
+<body>
+  <h2><%= conge ? 'Modifier' : 'Nouvelle' %> demande</h2>
+
+  <form method="post" action="<%= conge ? '/conges/' + conge.id : '/conges' %>">
+    <label>Date début</label><br>
+    <input type="date" name="start_date" value="<%= conge?.start_date %>" required><br>
+
+    <label>Date fin</label><br>
+    <input type="date" name="end_date" value="<%= conge?.end_date %>" required><br>
+
+    <label>Motif</label><br>
+    <input type="text" name="motif" value="<%= conge?.motif %>" required><br><br>
+
+    <button type="submit">💾 Enregistrer</button>
+  </form>
+
+  <a href="/conges">⬅ Retour</a>
+</body>
+</html>

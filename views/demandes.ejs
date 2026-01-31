@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mes congés</title>
+</head>
+<body>
+  <h2>Mes demandes de congé</h2>
+
+  <a href="/conges/new">➕ Nouvelle demande</a>
+
+  <table border="1">
+    <tr>
+      <th>Début</th>
+      <th>Fin</th>
+      <th>Motif</th>
+      <th>Statut</th>
+      <th>Actions</th>
+    </tr>
+
+    <% conges.forEach(c => { %>
+      <tr>
+        <td><%= c.start_date %></td>
+        <td><%= c.end_date %></td>
+        <td><%= c.motif %></td>
+        <td><%= c.status %></td>
+        <td>
+          <% if (c.status === 'EN_ATTENTE') { %>
+            <a href="/conges/<%= c.id %>/edit">✏️</a>
+            <form action="/conges/<%= c.id %>/delete" method="post" style="display:inline;">
+              <button>🗑️</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>
